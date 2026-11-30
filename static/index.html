@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stitch — paste a contract, watch it break, watch it heal</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand">🧵 <span>STITCH</span></div>
+  <p class="tagline">Paste a contract. Watch it break. Watch it heal.</p>
+  <p class="frank">A Frankenstein security lab — an auditor, a live exploit runner
+  and an auto-fix generator stitched into one app. Kiroween 2026, Frankenstein category.</p>
+  <div class="honesty">
+    <strong>Honest limits:</strong> everything runs on a <b>local test chain</b>
+    (sanvil, chain 31337) with faucet test ETH — no mainnet, no real funds.
+    The auditor is a pattern checker for 6 vulnerability classes, not a full
+    audit. A clean result means “none of the 6 patterns found”, nothing more.
+    If the local chain is unavailable, the exploit buttons say so instead of
+    showing fake numbers.
+  </div>
+</header>
+
+<main>
+  <section id="step-contract" class="card">
+    <h2>1 · The specimen</h2>
+    <div class="samples">
+      <button class="sample-btn" data-sample="vault">Vault — Reentrancy</button>
+      <button class="sample-btn" data-sample="origin">OriginAuth — tx.origin</button>
+      <span id="sample-blurb" class="blurb"></span>
+    </div>
+    <textarea id="source" rows="22" spellcheck="false"
+      placeholder="Paste Solidity source here, or pick a sample above…"></textarea>
+    <div class="actions">
+      <button id="btn-audit" class="primary">🔍 Audit</button>
+      <span id="audit-status" class="status"></span>
+    </div>
+  </section>
+
+  <section id="step-audit" class="card">
+    <h2>2 · Audit findings</h2>
+    <div id="findings"><p class="muted">No audit run yet.</p></div>
+  </section>
+
+  <section id="step-exploit" class="card">
+    <h2>3 · Run the exploit — live, local chain</h2>
+    <p class="muted">Deploys the contract to a throwaway local chain, funds it
+    with test ETH, runs the attacker, and reads the real balances before and
+    after. <span id="chain-status" class="status"></span></p>
+    <div class="actions">
+      <button id="btn-exploit" class="danger">💥 Run exploit</button>
+      <span id="exploit-status" class="status"></span>
+    </div>
+    <div id="exploit-result"></div>
+  </section>
+
+  <section id="step-fix" class="card">
+    <h2>4 · Generate the fix — and prove it holds</h2>
+    <div class="actions">
+      <button id="btn-fix" class="primary">🩹 Generate fix</button>
+      <span id="fix-status" class="status"></span>
+    </div>
+    <div id="fix-result"></div>
+    <div class="actions" id="refix-row" hidden>
+      <button id="btn-refix" class="danger">🛡️ Deploy fixed contract &amp; re-run exploit</button>
+      <span id="refix-status" class="status"></span>
+    </div>
+    <div id="refix-result"></div>
+  </section>
+</main>
+
+<footer>
+  Stitch · Kiroween 2026 · Frankenstein · Built with Kiro · Local chain only.
+  Never deploy the sample contracts to mainnet.
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

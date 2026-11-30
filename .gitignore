@@ -1,0 +1,16 @@
+# Build output from sforge
+out/
+cache/
+# Local solc binary (downloaded by scripts/setup-solc.sh, 14 MB — not committed)
+.bin/
+# Python bytecode
+__pycache__/
+*.pyc
+# Local sanvil data (if ever run with --state)
+*.log
+# Editor / OS noise
+.DS_Store
+.vscode/
+
+# NOTE: .kiro is DELIBERATELY NOT ignored — Kiroween requires the
+# /.kiro directory at the repo root. Never add it here.
